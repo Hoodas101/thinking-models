@@ -82,6 +82,12 @@ get_install_dir() {
 INSTALL_DIR=$(get_install_dir)
 SKILL_DIR="$INSTALL_DIR/$SKILL_NAME"
 
+# 防御：安装路径异常时拒绝执行任何删除
+if [ -z "$SKILL_DIR" ] || [ "$SKILL_DIR" = "/" ] || [ "$SKILL_DIR" = "$HOME" ]; then
+    echo "[error] 安装路径异常，已中止: '$SKILL_DIR'"
+    exit 1
+fi
+
 # 检查是否已安装
 if [ -d "$SKILL_DIR" ] || [ -L "$SKILL_DIR" ]; then
     echo "[warn] 检测到已安装版本: $SKILL_DIR"

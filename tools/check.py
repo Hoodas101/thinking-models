@@ -29,11 +29,13 @@ N_BIASES = len(BIASES)
 
 DOCS = [
     'SKILL.md', 'AGENTS.md', '.cursorrules', 'REFERENCE.md', 'BIAS-CORRECTION.md',
-    'README.md', 'README.en.md', 'CONTRIBUTING.md',
+    'README.md', 'README.en.md', 'CONTRIBUTING.md', 'COMMERCIAL.md',
     'models/strategy.md', 'models/decision.md', 'models/systems.md',
     'models/people.md', 'models/growth.md', 'models/advanced.md',
 ]
-EXTERNAL_FILES = {'BIASES.md', 'decision-log.md'}  # 运行时/姊妹 skill 文件，不在本仓库
+# 运行时/姊妹 skill/Pro 增量包文件（按基名匹配）：允许被引用，不要求存在于本仓库
+EXTERNAL_FILES = {'BIASES.md', 'decision-log.md', 'calibration-log.md',
+                  'models-extra.md', 'decision-log-pro.md', 'PRO-GUIDE.md', 'PRO-README.md'}
 
 # 只查 emoji 的额外文件（安装脚本会原样分发给用户，工具脚本自身也要守住同一条规则）
 EMOJI_ONLY_FILES = ['install.sh', 'CHANGELOG.md', 'models/SOURCES.md',

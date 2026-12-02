@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 .venv/
+# Pro 内容严禁入库（付费交付物）
+pro/
+# 用户本地决策日志
+decision-log.md
+calibration-log.md

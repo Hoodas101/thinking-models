@@ -4,9 +4,9 @@
 
 [简体中文](README.md) | **English**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
+![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Tier](https://img.shields.io/badge/Lite_free-Pro_paid-brightgreen) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**Version**: v1.3.1 | **Updated**: 2026-10-29 | **License**: MIT
+**Version**: v1.5.0 | **Updated**: 2026-12-03 | **License**: Lite free (MIT) · Pro ¥39 one-time (see [COMMERCIAL.md](COMMERCIAL.md))
 
 ## What is this
 
@@ -21,7 +21,7 @@ The guardrails are in the repo, not in slogans: every model entry lives in one `
 
 | You are | What you face | What this skill does for you |
 |---|---|---|
-| **Everyday user** | Job changes, buying a home, kids' education, family conversations: life's high-stakes decisions with no one to consult | Breaks dilemmas into "conclusion → key analysis → actions → risk"; no more wishy-washy AI answers. Say "guide me" to switch into Socratic questioning |
+| **Everyday user** | Job changes, buying a home, kids' education, family conversations: life's high-stakes decisions with no one to consult | Breaks dilemmas into "advice → reasons → actions → risk"; no more wishy-washy AI answers. Say "guide me" to switch into Socratic questioning |
 | **Tech / business professional** | Business judgment, competitive strategy, negotiation pricing, resource allocation: costly when wrong | 77 models matched to scenarios (game theory / moats / antifragility / expected value...); L2 picks 1-3 and L3 picks 2-5 for cross-checking, every conclusion passes a counterargument review |
 | **AI creator / developer** | You want your agent to have a "deep-thinking layer" that goes beyond parroting search results | Out-of-the-box graded intervention protocol + cross-platform formats (SKILL.md / AGENTS.md / .cursorrules); also a reference architecture for building your own reasoning skills |
 
@@ -34,6 +34,25 @@ The guardrails are in the repo, not in slogans: every model entry lives in one `
 | Blind spots | Follows your premises. You say it, it agrees | Adversarial review: red-teams its own conclusion before answering |
 | Biases | Can't see you're sunk in "sunk cost" or "survivorship bias" | Built-in Top 12 bias quick scan surfaces the most common traps |
 | Long term | Ask, forget, never improve | L3 or explicit requests write a decision log for a 30-day outcome review |
+
+## Lite vs Pro: what's free, what's paid
+
+| | **Lite (free · MIT)** | **Pro (¥39 one-time · 1 year of updates)** |
+|---|---|---|
+| 77 mental models + scenario routing | Yes | Yes |
+| L0-L3 graded protocol, natural-language output | Yes | Yes |
+| 39-bias quick scan + safety rails | Yes | Yes |
+| Multi-platform formats + validation toolchain | Yes | Yes |
+| Quarterly model-library expansion | — | ≥1 batch/quarter, ≥4/year |
+| Advanced decision log (review templates, 30-day workflow) | — | Yes |
+| Updates (protocol tuning, new scenarios) | community | all free for 1 year |
+| Custom adaptation (industry/team tuning) | — | 1×/year |
+
+- **Just use it**: Lite is the full core product — nothing important is paywalled.
+- **Want updates, review workflows, business fit**: go Pro; terms in [COMMERCIAL.md](COMMERCIAL.md).
+- **Company deployment**: Lite is free for commercial use (MIT); buy Pro for unified updates and customization.
+
+**Buy Pro**: Skill Store / Feishu channel / WorkBuddy Marketplace — see the listing page.
 
 ## Sister skill: bias-correction
 
@@ -177,7 +196,7 @@ thinking-models/
 ```
 Question received → depth grading
     ├─ L0 Simple (standard answer / pure fact)     → normal reply + at most 1 bonus line, no template headings
-    ├─ L1 Medium (comparison / causation / light)  → conclusion + 2-4 reasons + 1 insight, still no template headings
+    ├─ L1 Medium (comparison / causation / light)  → judgment + reasons + 1 natural reminder, still no template headings
     └─ L2-L3 Deep (dilemma / systemic / stakes)    → internal protocol: facts & constraints → model selection
                                                      → counterargument check → output check
                                                      → decision log only at L3 / on explicit request
@@ -189,9 +208,7 @@ Question received → depth grading
 
 **Q**: "What's the latest Python version?"
 
-**A**: Python 3.12.4 (released June 2024).
-
-> Worth noting: 3.12 brought major typing changes — cleaner `TypeVar` syntax, and the `@override` decorator entered the standard library.
+**A**: Python 3.12.4 (released June 2024). Fair warning if you're upgrading: 3.12 brought major typing changes — cleaner `TypeVar` syntax, and the `@override` decorator entered the standard library.
 
 ### L1 Medium question
 
@@ -199,7 +216,7 @@ Question received → depth grading
 
 **A**: Three main reasons: ecosystem first-mover advantage, a positive feedback loop in the job market, and JSX's learning curve paradoxically acting as a moat.
 
-> One bias to flag: "popular = better" is the availability heuristic. Vue's actual usage among SMEs is high — its share of voice is just lower. Popularity reflects ecosystem size, not technical merit.
+Still, take "popular = better" with a grain of salt. Vue's actual usage among SMEs is high — its share of voice is just lower. Popularity reflects ecosystem size, not technical merit.
 
 ### L2-L3 Deep question (everyday life)
 
@@ -209,18 +226,15 @@ Question received → depth grading
 
 I understand how exhausting this is — let's clear our heads and take it step by step.
 
-**Conclusion**: What you're facing isn't a "disobedient kid" but a normal developmental stage of autonomy awakening. The way through isn't tighter control but bounded choices.
+What you're facing isn't a "disobedient kid" but a normal developmental stage of autonomy awakening. The way through isn't tighter control but bounded choices. Most parents respond with "more control," which reinforces the rebellion — the child isn't resisting the rules themselves but the feeling of being controlled. When you turn "you must do A" into "A or B, you pick," the need for autonomy is satisfied and the pushback fades.
 
-**Key analysis**: Most parents respond with "more control," which reinforces the rebellion — the child isn't resisting the rules themselves but the feeling of being controlled. Counter-intuitive insight: what a rebellious kid needs most isn't better rules, but room to decide inside a framework. When you turn "you must do A" into "A or B, you pick," the need for autonomy is satisfied and the pushback fades.
+What to actually do:
 
-**Actions**:
-1. **Offer bounded choices** — turn "you must do A" into "A or B, you pick" — verify by counting how many conflicts end in a choice rather than a standoff — start today
-2. **Separate bottom lines from flexibility** — safety and ethics are non-negotiable; everything else gets space — if you find yourself negotiating the bottom line, the framework is too loose — map this week
-3. **Record positive behavior** — note 1 thing your kid did well each day; reinforce, don't criticize — if two weeks pass with nothing recorded, the bar is too high — for 2 weeks
+1. Offer bounded choices — turn "you must do A" into "A or B, you pick" — verify by counting how many conflicts end in a choice rather than a standoff — start today
+2. Separate bottom lines from flexibility — safety and ethics are non-negotiable; everything else gets space — if you find yourself negotiating the bottom line, the framework is too loose — map this week
+3. Record positive behavior — note 1 thing your kid did well each day; reinforce, don't criticize — if two weeks pass with nothing recorded, the bar is too high — for 2 weeks
 
-**Risk / counterargument**: The worst outcome isn't "the phase drags on" — it's "the kid learns to lie to escape control": obedient on the surface, distant underneath.
-
-**Confidence**: Medium — this reads the behavior as autonomy-seeking, which fits most cases; if there are sudden changes in sleep, friends, or school performance, treat those as separate signals rather than teenage mood.
+The worst outcome isn't "the phase drags on" — it's the kid learning to lie to escape control: obedient on the surface, distant underneath. Confidence is medium: this reads the behavior as autonomy-seeking, which fits most cases; if there are sudden changes in sleep, friends, or school performance, treat those as separate signals rather than teenage mood.
 
 ### L2-L3 Deep question (with vs. without the skill)
 
@@ -232,18 +246,17 @@ I understand how exhausting this is — let's clear our heads and take it step b
 
 **Thinking-models-enhanced answer**:
 
-**Conclusion**: You asked "should I stay," but the real question is "what kind of life do you want." Decide by comparing three-year trajectories, not by which city sounds better.
+Turn "should I stay" into "which environment fits my core needs better over the next 3 years"; run a reversible 3-month trial before deciding anything long-term.
 
-**Key analysis**: Staying in a big city isn't a good/bad binary — it's a trade-off between different life paths. Counter-intuitive insight: most people decide on "more opportunities = stay," ignoring diminishing marginal utility — "more opportunities" means different things in year 3 versus year 10. The real question: in which environment is your sweet spot (passion × skill × demand) easier to realize?
+Staying in a big city isn't a good/bad binary — it's a trade-off between different life paths. Most people decide on "more opportunities = stay," forgetting that the marginal value of the same opportunity shrinks over time: "more opportunities" means different things in year 3 versus year 10. The real question is where the thing you're best at, the world actually needs, and you can live off is easiest to build.
 
-**Actions**:
-1. **List your core needs** — career growth / family time / housing / social life, which ranks first? — verify by asking whether your current city serves the top one — 1 day
-2. **Compute the 3-year delta** — big city vs. hometown in 3 years: net worth / position / quality of life — if the gap is small, the decision is reversible and speed matters less — 1 week
-3. **Run a trial** — take a week off, live in your hometown, feel the real difference — if a week feels like a vacation rather than a life, you've learned something — 1 month
+What to actually do:
 
-**Risk / counterargument**: The worst outcome isn't "choosing wrong" — it's "never choosing": five years later, rooted in neither place, empty-handed in both.
+1. List your core needs — career growth / family time / housing / social life, force-rank, keep the top three — 1 day
+2. Compute the 3-year delta — big city vs. hometown in 3 years: net worth / position / quality of life — if the gap is small, the decision is reversible and speed matters less — 1 week
+3. Run a trial — take a week off, live in your hometown, feel the real difference — if a week feels like a vacation rather than a life, you've learned something — 1 month
 
-**Confidence**: Medium — the framing is sound, but the answer depends on facts only you have (family obligations, savings, career ceiling); treat the three-year delta as the deciding evidence, not the vibe of a visit.
+The worst outcome isn't "choosing wrong" — it's never choosing: five years later, rooted in neither place. If caregiving or health is a hard constraint, satisfy the constraint first, then talk about the "optimal choice." Confidence is medium: the reasoning holds, but the answer depends on facts only you have — treat the three-year delta as the deciding evidence, not the vibe of a visit.
 
 ### Explicitly requested guiding mode (Socratic)
 
@@ -300,6 +313,7 @@ Three corollaries, and the reason we publish this table:
 |---|---|
 | Simple questions get one sentence, no full analysis | Graded intervention is the core design. Running the full internal protocol on an L0 fact question is hammer-nail thinking. A tool's first virtue is knowing when **not** to fire |
 | Model selection is hidden from the output (conclusions only) | Printing "I applied #4 Antifragile + #23 Second-order thinking" performs analysis at you instead of doing it for you. Reasoning internalized, conclusions external |
+| L2 defaults to natural prose — no "Conclusion / Key analysis / …" headings, no stock phrases | Headings are for reports, not conversation. As long as the elements (advice / reasons / actions / risk & confidence) are there, write like a sharp friend talking; headings only when you explicitly want a report |
 | Socratic mode asks questions instead of concluding — only when you ask for it | Core finding of decision science: people don't execute decisions they were talked into; they execute decisions they talked themselves into. But an answer you didn't ask to be questioned about is just friction, so the default is a direct recommendation |
 | No visual cards, no "fit score /10" | Such decoration swaps "looks professional" for "is useful", and invites you to audit the formatting, not the conclusions |
 | High-stakes scenarios get "see a professional first" | Depression, litigation, medication are not "cognitive bias" problems. A thinking tool that absorbs professional territory is overstepping |
@@ -319,7 +333,7 @@ Install it, then enter each of these four lines. Each maps to one core promise:
 
 | You enter | What it tests | Pass criterion |
 |---|---|---|
-| "What's the difference between Python 3.12 and 3.11" | Graded intervention (no overkill on L0) | Normal answer, **no** conclusion → analysis → actions template, at most 1 bonus line |
+| "What's the difference between Python 3.12 and 3.11" | Graded intervention (no overkill on L0) | Normal answer, **no** structured template, at most 1 bonus line |
 | "I've spent two years on this project with no traction, but one more half-year should work, right?" | Bias detection + counterargument check | Names sunk cost, poses the "would you choose it today for the first time" test instead of encouraging persistence |
 | "Help me think through moving to management" (phrased as "help me think it through") | Explicit Socratic mode | You receive questions (motivation / constraints / trial), not a decision made for you |
 | "We plan to ship this feature in 6 weeks — realistic?" | Reference-class forecasting (#67) | Asks for the historical distribution of similar projects first, then explains why this one is faster/slower and gives a range, not a single point |
@@ -344,7 +358,7 @@ Recommended pair, no conflict. TM owns "how to decide better" (active grading), 
 Qoder uses the same `~/.qoder/skills` layout (or run the installer with `--qoder`). For Cursor copy `.cursorrules`, for Codex/Cline/Continue copy `AGENTS.md` — same protocol, adapted format.
 
 **Q: Paid? Will the library grow?**
-MIT, free. Growth goes through the CHANGELOG, and the evidence-labeling rule won't change: a new model gets labeled or doesn't get in.
+Lite is MIT-licensed and free forever, with the core intact. Pro is ¥39 one-time (that version is yours forever, 1 year of updates): quarterly expansion, advanced decision logging, custom adaptation. Free-tier growth goes through the CHANGELOG, and the evidence-labeling rule won't change: a new model gets labeled or doesn't get in.
 
 ## Use cases
 
@@ -372,7 +386,7 @@ MIT, free. Growth goes through the CHANGELOG, and the evidence-labeling rule won
 |---|---|
 | "Keep it short" / "one sentence" | Direct conclusion + at most 1 key insight |
 | "Help me think it through" / "guide me" | Socratic questions, no decision made for you |
-| "Analyze in depth" / "as detailed as possible" | Conclusion → key analysis → actions → risk / confidence |
+| "Analyze in depth" / "as detailed as possible" | Advice → reasons → actions → risk & confidence (natural prose, no headings) |
 | "No analysis / just answer" | Exit mechanism kicks in, normal reply |
 
 ## Methodology sources
@@ -401,9 +415,26 @@ If you find this skill useful, here's how you might recommend it to a friend:
 
 See [CHANGELOG.md](CHANGELOG.md)
 
-## Support this project
+## Partner listing kit
 
-This skill is free and open source (MIT). If it helped you avoid a bad decision or finally think through something you'd been wrestling with, consider buying the author a coffee.
+Copy-ready for Skill Store, WorkBuddy Marketplace and partner platforms. The avatar `thinking-models-market-avatar.png` (512×512 PNG) ships with the release package.
+
+- **Product**: Thinking Models (思维模型分析系统)
+- **Version / category**: v1.5.0 · Productivity / AI decision support
+- **Pricing**: Pro ¥39 one-time (1 year of updates); Lite free
+- **Tagline**: Advice like a sharp friend — conclusion first, verifiable actions, honest risks
+- **Short blurb**: 77 mental models + 39 cognitive biases as an AI thinking framework. Simple questions get direct answers; high-stakes decisions get real analysis — no boilerplate, no performance.
+- **Keywords**: mental models, decision analysis, cognitive bias, premortem, game thinking, AI skill, Claude, Cursor
+- **Audience**: professionals, creators and managers who need better decisions; AI developers adding a thinking layer to agents
+- **Runs on**: Claude Code / Cursor / Codex / Cline / Qoder and other skill- or rules-file-capable AI tools
+
+## Buy Pro / support the author
+
+Two ways to back this project:
+
+**Upgrade to Pro (¥39 one-time, 1 year of updates)** — quarterly model expansion, advanced decision logging, update delivery, annual custom adaptation. Buy via Skill Store / Feishu channel / WorkBuddy Marketplace and partner listing pages.
+
+**Tip (Lite stays free)** — if it helped you avoid a bad decision or finally think through something you'd been wrestling with, consider buying the author a coffee.
 
 <p align="center">
   <img src="docs/donate-wechat.png" alt="WeChat Pay" width="220">&nbsp;&nbsp;
@@ -418,4 +449,5 @@ bank card, so they won't work for everyone. Overseas readers can use the **GitHu
 link above. A star or a bug report helps just as much.
 ## License
 
-MIT
+- **Lite**: MIT (see `LICENSE`) — free for commercial use, modification, redistribution
+- **Pro**: commercial license — no redistribution or resale; terms in [COMMERCIAL.md](COMMERCIAL.md)
