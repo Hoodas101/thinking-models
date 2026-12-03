@@ -4,9 +4,9 @@
 
 [简体中文](README.md) | **English**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Tier](https://img.shields.io/badge/Lite_free-Pro_paid-brightgreen) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
+![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**Version**: v1.5.0 | **Updated**: 2026-12-03 | **License**: Lite free (MIT) · Pro ¥39 one-time (see [COMMERCIAL.md](COMMERCIAL.md))
+**Version**: v1.5.0 | **Updated**: 2026-12-03 | **License**: MIT
 
 ## What is this
 
@@ -34,25 +34,6 @@ The guardrails are in the repo, not in slogans: every model entry lives in one `
 | Blind spots | Follows your premises. You say it, it agrees | Adversarial review: red-teams its own conclusion before answering |
 | Biases | Can't see you're sunk in "sunk cost" or "survivorship bias" | Built-in Top 12 bias quick scan surfaces the most common traps |
 | Long term | Ask, forget, never improve | L3 or explicit requests write a decision log for a 30-day outcome review |
-
-## Lite vs Pro: what's free, what's paid
-
-| | **Lite (free · MIT)** | **Pro (¥39 one-time · 1 year of updates)** |
-|---|---|---|
-| 77 mental models + scenario routing | Yes | Yes |
-| L0-L3 graded protocol, natural-language output | Yes | Yes |
-| 39-bias quick scan + safety rails | Yes | Yes |
-| Multi-platform formats + validation toolchain | Yes | Yes |
-| Quarterly model-library expansion | — | ≥1 batch/quarter, ≥4/year |
-| Advanced decision log (review templates, 30-day workflow) | — | Yes |
-| Updates (protocol tuning, new scenarios) | community | all free for 1 year |
-| Custom adaptation (industry/team tuning) | — | 1×/year |
-
-- **Just use it**: Lite is the full core product — nothing important is paywalled.
-- **Want updates, review workflows, business fit**: go Pro; terms in [COMMERCIAL.md](COMMERCIAL.md).
-- **Company deployment**: Lite is free for commercial use (MIT); buy Pro for unified updates and customization.
-
-**Buy Pro**: Skill Store / Feishu channel / WorkBuddy Marketplace — see the listing page.
 
 ## Sister skill: bias-correction
 
@@ -358,7 +339,7 @@ Recommended pair, no conflict. TM owns "how to decide better" (active grading), 
 Qoder uses the same `~/.qoder/skills` layout (or run the installer with `--qoder`). For Cursor copy `.cursorrules`, for Codex/Cline/Continue copy `AGENTS.md` — same protocol, adapted format.
 
 **Q: Paid? Will the library grow?**
-Lite is MIT-licensed and free forever, with the core intact. Pro is ¥39 one-time (that version is yours forever, 1 year of updates): quarterly expansion, advanced decision logging, custom adaptation. Free-tier growth goes through the CHANGELOG, and the evidence-labeling rule won't change: a new model gets labeled or doesn't get in.
+MIT, free forever. Growth goes through the CHANGELOG, and the evidence-labeling rule won't change: a new model gets labeled or doesn't get in.
 
 ## Use cases
 
@@ -415,39 +396,17 @@ If you find this skill useful, here's how you might recommend it to a friend:
 
 See [CHANGELOG.md](CHANGELOG.md)
 
-## Partner listing kit
+## Support
 
-Copy-ready for Skill Store, WorkBuddy Marketplace and partner platforms. The avatar `thinking-models-market-avatar.png` (512×512 PNG) ships with the release package.
-
-- **Product**: Thinking Models (思维模型分析系统)
-- **Version / category**: v1.5.0 · Productivity / AI decision support
-- **Pricing**: Pro ¥39 one-time (1 year of updates); Lite free
-- **Tagline**: Advice like a sharp friend — conclusion first, verifiable actions, honest risks
-- **Short blurb**: 77 mental models + 39 cognitive biases as an AI thinking framework. Simple questions get direct answers; high-stakes decisions get real analysis — no boilerplate, no performance.
-- **Keywords**: mental models, decision analysis, cognitive bias, premortem, game thinking, AI skill, Claude, Cursor
-- **Audience**: professionals, creators and managers who need better decisions; AI developers adding a thinking layer to agents
-- **Runs on**: Claude Code / Cursor / Codex / Cline / Qoder and other skill- or rules-file-capable AI tools
-
-## Buy Pro / support the author
-
-Two ways to back this project:
-
-**Upgrade to Pro (¥39 one-time, 1 year of updates)** — quarterly model expansion, advanced decision logging, update delivery, annual custom adaptation. Buy via Skill Store / Feishu channel / WorkBuddy Marketplace and partner listing pages.
-
-**Tip (Lite stays free)** — if it helped you avoid a bad decision or finally think through something you'd been wrestling with, consider buying the author a coffee.
+If it helped you avoid a bad decision or finally think something through, consider buying the author a coffee — or just star the repo.
 
 <p align="center">
   <img src="docs/donate-wechat.png" alt="WeChat Pay" width="220">&nbsp;&nbsp;
   <img src="docs/donate-alipay.jpg" alt="Alipay" width="220">
 </p>
 
-- **Overseas / GitHub Sponsors**: [github.com/sponsors/Hoodas101](https://github.com/sponsors/Hoodas101) (credit cards supported)
-- Or drop a Star, which helps others find this and matters just as much for an open-source project
+Overseas? Use [GitHub Sponsors](https://github.com/sponsors/Hoodas101).
 
-**Elsewhere in the world?** These QR codes need a WeChat or Alipay account with a mainland
-bank card, so they won't work for everyone. Overseas readers can use the **GitHub Sponsors**
-link above. A star or a bug report helps just as much.
 ## License
 
-- **Lite**: MIT (see `LICENSE`) — free for commercial use, modification, redistribution
-- **Pro**: commercial license — no redistribution or resale; terms in [COMMERCIAL.md](COMMERCIAL.md)
+MIT

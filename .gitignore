@@ -2,7 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
-# Pro 内容严禁入库（付费交付物）
+# 增量包不入库
 pro/
 # 用户本地决策日志
 decision-log.md

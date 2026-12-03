@@ -137,6 +137,5 @@ agent_created: true
 - 10 个不够用 → `models/`：6 个领域文件只读一个——`strategy.md`（商业）/ `decision.md`（决策）/ `systems.md`（系统）/ `people.md`（人际）/ `growth.md`（成长）/ `advanced.md`（进阶决策）
 - 决策树/防滥用/更多场景 → `REFERENCE.md`
 - 快速偏差扫描 → `BIAS-CORRECTION.md`（39 张精简卡；深度分析用 `bias-correction`）
-- Pro 用户：`pro/models-extra.md`（P1-P12 扩容模型）、`pro/decision-log-pro.md`（决策日志三层工作流）；目录不存在则跳过
 
 > 一次最多加载一个扩展文件；能在入口文件解决就不加载。

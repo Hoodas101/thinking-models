@@ -4,9 +4,9 @@
 
 **简体中文** | [English](README.en.md)
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/思维模型-77个-blue) ![Biases](https://img.shields.io/badge/认知偏误-39个-orange) ![Tier](https://img.shields.io/badge/Lite免费-Pro增值-brightgreen) ![Platform](https://img.shields.io/badge/平台-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
+![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/思维模型-77个-blue) ![Biases](https://img.shields.io/badge/认知偏误-39个-orange) ![Platform](https://img.shields.io/badge/平台-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**版本**：v1.5.0 | **更新**：2026-12-03 | **授权**：Lite 免费（MIT）· Pro ¥39 买断（见 [COMMERCIAL.md](COMMERCIAL.md)）
+**版本**：v1.5.0 | **更新**：2026-12-03 | **许可证**：MIT
 
 ## 这是什么
 
@@ -34,25 +34,6 @@
 | 盲区 | 顺着你的前提走，你说啥它接啥 | 对抗性审查：先红队自己的结论再输出 |
 | 偏误 | 看不出你正掉进"沉没成本"或"幸存者偏差" | 内置 Top 12 偏误速查，先点破最常见陷阱 |
 | 长期 | 问完就忘，判断力原地踏步 | L3 或你明确要求时记入决策日志，供 30 天后复盘对照 |
-
-## Lite 与 Pro：免费拿到什么，付费多什么
-
-| | **Lite（免费 · MIT 开源）** | **Pro（¥39 买断 · 含一年更新）** |
-|---|---|---|
-| 77 思维模型 + 场景匹配表 | 有 | 有 |
-| L0-L3 分级协议 + 说人话输出 | 有 | 有 |
-| 39 偏误速查 + 安全边界 | 有 | 有 |
-| 多平台格式 + 校验工具链 | 有 | 有 |
-| 模型库季度扩容 | — | 每季度 ≥1 批，一年 ≥4 批 |
-| 决策日志进阶（复盘模板 / 30 天对照工作流） | — | 有 |
-| 更新获取（协议调优 / 回归基线 / 新场景） | 社区更新 | 一年内全部免费 |
-| 定制适配（按行业/团队调匹配表与话术） | — | 限 1 次/年 |
-
-- **只想用**：装 Lite 就够了，核心能力全在免费版，不阉割。
-- **要更新、要沉淀、要贴合业务**：上 Pro，详细条款见 [COMMERCIAL.md](COMMERCIAL.md)。
-- **企业内部部署**：Lite 免费商用（MIT）；需要统一更新和定制再买 Pro。
-
-**购买 Pro（¥39 买断）**：Skill Store / 飞书渠道 / WorkBuddy 技能市场及各合作方上架页，入口以实际上架页为准。
 
 ## 姊妹 Skill：bias-correction
 
@@ -186,7 +167,6 @@ thinking-models/
 ├── docs/               ← 赞助二维码图（安装时一并复制，约 400 KB）
 ├── CHANGELOG.md        ← 版本改动与每次 A/B 的实测数据
 ├── CONTRIBUTING.md     ← 贡献流程与改完必跑的校验
-├── COMMERCIAL.md       ← Lite/Pro 双轨商业授权说明
 ├── LICENSE
 ├── README.md           ← 中文版（默认）
 └── README.en.md        ← English version
@@ -359,7 +339,7 @@ thinking-models/
 Cursor 复制 `.cursorrules`，Codex/Cline/Continue 复制 `AGENTS.md`，协议同源，格式适配。
 
 **Q：收费吗？模型库以后会扩充吗？**
-Lite 版 MIT 开源、永久免费，核心能力不阉割。Pro 版 ¥39 买断（一次付费，所购版本永久可用，含一年更新）：季度扩容、决策日志进阶、定制适配。免费版的扩充也走 CHANGELOG；证据标注原则不变，新模型先标证据等级，标不出来就不收。
+MIT 开源免费。扩充走 CHANGELOG；证据标注原则不变，新模型先标证据等级，标不出来就不收。
 
 ## 适用场景
 
@@ -416,40 +396,17 @@ Lite 版 MIT 开源、永久免费，核心能力不阉割。Pro 版 ¥39 买断
 
 参见 [CHANGELOG.md](CHANGELOG.md)
 
-## 合作方上架信息包
+## 支持项目
 
-供 Skill Store、WorkBuddy 技能市场及各合作方平台上架时直接复制使用。头像 `thinking-models-market-avatar.png`（512×512 PNG）随发布包提供。
-
-- **产品名**：思维模型分析系统（Thinking Models）
-- **版本 / 分类**：v1.5.0 · 效率工具 / AI 决策辅助
-- **定价**：Pro ¥39 买断（含一年更新）；Lite 免费
-- **一句话卖点**：像懂行的朋友一样给建议——结论先行、行动可验证、风险说清楚
-- **短简介**（列表页）：77 个思维模型 + 39 个认知偏误的 AI 思考框架。简单问题直接答，重要决策才展开：给结论、给行动、给风险，不套模板、不表演分析。
-- **长简介**（详情页）：装上后 AI 会先判断问题值不值得展开——问事实直接答，问要紧的事才启动分析：先点破真问题，再给结论、可验证的行动和最可能出错的地方。77 个模型按场景匹配、每个结论过反方检验，输出像懂行的朋友说话。Lite 永久免费开源，Pro ¥39 买断含季度模型扩容与决策日志进阶。
-- **关键词**：思维模型、决策分析、认知偏误、复盘、反脆弱、博弈论、AI skill、Claude、Cursor
-- **目标人群**：需要高质量决策参考的职场人 / 创作者 / 管理者；想给 agent 加"深度思考层"的 AI 开发者
-- **运行环境**：Claude Code / Cursor / Codex / Cline / Qoder 等支持 skill 或规则文件的 AI 工具
-- **合作洽谈**：合作方分销 / 批量授权，通过购买渠道客服或 GitHub Issues 联系
-
-## 购买 Pro / 支持作者
-
-两种方式支持这个项目：
-
-**升级 Pro（¥39 买断，含一年更新）**——季度模型扩容、决策日志进阶、更新推送、年度定制适配。购买入口：Skill Store / 飞书渠道 / WorkBuddy 技能市场及各合作方上架页。
-
-**打赏（Lite 继续免费）**——如果它帮你避开了一次错误决策、想清了一个纠结很久的问题，欢迎请作者喝杯咖啡。
+如果它帮你避开了一次错误决策、想清了一个纠结很久的问题，欢迎请作者喝杯咖啡，或者点一个 Star。
 
 <p align="center">
   <img src="docs/donate-wechat.png" alt="微信打赏" width="220">&nbsp;&nbsp;
   <img src="docs/donate-alipay.jpg" alt="支付宝打赏" width="220">
 </p>
 
-- **海外 / GitHub Sponsors**：[github.com/sponsors/Hoodas101](https://github.com/sponsors/Hoodas101)（支持信用卡）
-- 也可以点一个 Star，让更多需要它的人看到，这对开源项目同样重要
+海外朋友可用 [GitHub Sponsors](https://github.com/sponsors/Hoodas101)。
 
-**中国大陆以外？** 这两个码需要绑定大陆银行卡的微信 / 支付宝，海外朋友多半扫不了。
-海外读者可用上方 **GitHub Sponsors**。点个 Star 或提个 Issue，对项目的帮助比想象中大。
 ## License
 
-- **Lite**：MIT（见 `LICENSE`），免费商用、修改、再分发均可
-- **Pro**：商业许可，禁止再分发/转售，条款见 [COMMERCIAL.md](COMMERCIAL.md)
+MIT
