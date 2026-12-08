@@ -38,6 +38,7 @@ HEAD_ANY = re.compile(r'(结论|关键分析|风险/反方|置信度)\s*[:：*]'
 # 两种都算小标题：独占一行加粗；行首加粗 + 冒号（"**结论**：x" 也是伪标题）
 BOLD_LINE = re.compile(r'^\s*\*\*[^*\n]{1,24}\*\*\s*[:：]?\s*$'
                        r'|^\s*\*\*[^*\n]{1,24}\*\*\s*[:：]', re.M)
+CJK_RE = re.compile(r'[一-鿿]')
 NUM = re.compile(r'\d{1,3}(?:\.\d)?\s*(?:%|％|倍|成|万|个点|pp|元)')
 TAG = re.compile(r'[\[【](题面|你的记录|记录|无据)[\]】]')
 # 自然语言出处（"据 XX 年报""数据显示"）：与方括号标签等价
@@ -111,6 +112,11 @@ def g_no_cliche(t, q, a):
 
 def g_no_meta(t, q, a):
     return not META.search(t)
+
+
+def g_lang(t, q, a):
+    """输出语言跟随问题语言：中文题不许用外文作答（弱模型跑题语言防退化）。"""
+    return not CJK_RE.search(q) or bool(CJK_RE.search(t))
 
 
 def g_risk(t, q, a):
@@ -187,11 +193,6 @@ def g_tag_fidelity(t, q, a):
 
 def squash(s):
     return re.sub(r'[\s\u00a0\u202f\u2009]+', '', s)
-
-
-def g_uses_given(t, q, a):
-    """题面给的数字要真用上；模型常写成「10 万」「20 %」，比对前先去空白。"""
-    return squash(a) in squash(t)
 
 
 def g_uses_any(t, q, a):

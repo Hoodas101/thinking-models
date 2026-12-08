@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""thinking-models 一致性校验（零依赖）。用法: python3 tools/check.py
+"""thinking-models 一致性校验（零依赖）。用法: python3 tools/check.py（--self-test 变异自测）
 
 校验项:
   1. 版本号与 tools/models.json 一致（SKILL.md / AGENTS.md / .cursorrules）
@@ -11,8 +11,13 @@
   7. 真源里每个扩展模型都能在 models/*.md 找到正文（防止只加编号不加内容）
   8. 生成区块（AUTO）与真源一致（调用 tools/gen.py --check）
   9. 分发文件里不含表情符号（emoji 占 token、跨模型渲染不稳定、不携带信息）
+ 10. frontmatter 市场必填字段齐全（名称/描述/版本/中英描述/中英展示名/作者）
+ 11. 模型卡字段完整（信号/检查/公式/证据/滥用/不适用）
+ 12. 场景表路由到的模型必有「正例/反例」示范
+ 13. CHANGELOG 顶部版本与真源一致（版本同步的第四方）
 
 退出码 0 = 通过；非零 = 有问题。
+--self-test：向仓库副本注入 6 个已知反例（含 1 个应放行的负例），验证检查器本身有效。
 """
 import json
 import re
@@ -26,6 +31,9 @@ MODELS = {m['id']: m for m in SRC['models']}
 BIASES = {b['id']: b for b in SRC['biases']}
 N_MODELS = len(MODELS)
 N_BIASES = len(BIASES)
+# 场景表路由到的模型：必须带正例/反例示范（说人话的直接素材）
+ROUTED = {s['primary'] for s in SRC['scenarios']} | {s['secondary'] for s in SRC['scenarios']}
+CARD_FIELDS = ('信号:', '检查:', '公式:', '证据:', '滥用:', '不适用:')
 
 DOCS = [
     'SKILL.md', 'AGENTS.md', '.cursorrules', 'REFERENCE.md', 'BIAS-CORRECTION.md',
@@ -197,6 +205,38 @@ def scan_body_coverage(fnames):
         add('models/*.md: 缺少正文的模型 ' + ', '.join(f'#{i}' for i in sorted(missing)))
 
 
+def scan_model_cards():
+    """模型卡字段完整性 + 场景表路由到的模型必须带正反例示范。"""
+    cards = {}
+    for fname in DOCS:
+        if not fname.startswith('models/') or fname == 'models/SOURCES.md':
+            continue
+        p = ROOT / fname
+        if not p.exists():
+            continue
+        for blk in re.split(r'\n(?=\*\*\d+\.)', p.read_text('utf-8')):
+            m = re.match(r'\*\*(\d+)\.', blk)
+            if m:
+                cards[int(m.group(1))] = (fname, blk)
+    for mid, (fname, blk) in sorted(cards.items()):
+        if MODELS.get(mid, {}).get('domain') == '第一层':
+            continue
+        for kw in CARD_FIELDS:
+            if kw not in blk:
+                add(f'{fname}: #{mid} 模型卡缺字段「{kw}」')
+        if mid in ROUTED and ('正例' not in blk or '反例' not in blk):
+            add(f'{fname}: #{mid} 被场景表路由但缺「正例/反例」示范')
+
+
+def check_changelog_version():
+    p = ROOT / 'CHANGELOG.md'
+    if not p.exists():
+        return
+    m = re.search(r'^##\s*\[?v?(\d+\.\d+(?:\.\d+)?)', p.read_text('utf-8'), re.M)
+    if m and m.group(1) != SRC['version']:
+        add(f'CHANGELOG.md: 顶部版本 {m.group(1)} 与真源 {SRC["version"]} 不一致')
+
+
 def check_frontmatter(fname='SKILL.md'):
     text = (ROOT / fname).read_text('utf-8')
     m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
@@ -204,7 +244,8 @@ def check_frontmatter(fname='SKILL.md'):
         add(f'{fname}: 缺少可解析的 frontmatter（首行应为 ---）')
         return
     fm = m.group(1)
-    for key in ('name', 'description', 'version'):
+    for key in ('name', 'description', 'version', 'description_zh', 'description_en',
+                'display_name', 'display_name_en', 'author'):
         if not re.search(rf'^{key}[ \t]*:[ \t]*\S', fm, re.M):
             add(f'{fname}: frontmatter 缺少 {key}')
     ver = re.search(r'^version[ \t]*:[ \t]*(\S+)', fm, re.M)
@@ -276,6 +317,8 @@ def main():
     scan_body_coverage(DOCS)
     scan_file_coverage()
     check_frontmatter()
+    scan_model_cards()
+    check_changelog_version()
 
     gen = ROOT / 'tools' / 'gen.py'
     if gen.exists():
@@ -289,9 +332,53 @@ def main():
         for x in problems:
             print('   -', x)
         return 1
-    print(f'[ok] 校验通过：{N_MODELS} 模型 / {N_BIASES} 偏误 / 版本 {ver}，无 emoji，引用与数量声明一致')
+    print(f'[ok] 校验通过：{N_MODELS} 模型 / {N_BIASES} 偏误 / 版本 {ver}，引用、数量、卡片字段、正反例与四方版本一致')
     return 0
 
 
+# --- 变异自测：向副本注入已知反例，验证上面的检查真的能抓到 ---
+MUTATIONS = [
+    # (名称, 文件, 旧串, 新串, 期望校验失败)；旧串为 None 表示在文件末尾追加
+    ('frontmatter 缺 author', 'SKILL.md', '\nauthor: "Hoodas101"', '', True),
+    ('真源版本漂移', 'tools/models.json', '"version": "1.5.0"', '"version": "9.9.9"', True),
+    ('路由卡丢正例', 'models/strategy.md', '正例:"把过去', '述例:"把过去', True),
+    ('卡片丢字段', 'models/growth.md', '信号:', '信号;', True),
+    ('悬空模型引用 #999', 'CONTRIBUTING.md', None, '\n#999\n', True),
+    ('外部文件引用应放行', 'CONTRIBUTING.md', None, '\n完整偏差清单见 BIASES.md。\n', False),
+]
+
+
+def self_test():
+    import shutil
+    import tempfile
+    fails = 0
+    for name, rel, old, new, expect_fail in MUTATIONS:
+        with tempfile.TemporaryDirectory() as td:
+            dst = Path(td) / 'r'
+            shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+            p = dst / rel
+            s = p.read_text('utf-8')
+            if old is None:
+                s += new
+            elif old in s:
+                s = s.replace(old, new, 1)
+            else:
+                print(f'[self-test] FAIL {name}：素材串未命中，测试本身失效')
+                fails += 1
+                continue
+            p.write_text(s, 'utf-8')
+            r = subprocess.run([sys.executable, str(dst / 'tools' / 'check.py')],
+                               capture_output=True, text=True)
+            bad = r.returncode != 0
+            ok = (bad == expect_fail)
+            fails += not ok
+            print(f'[self-test] {"PASS" if ok else "FAIL"} {name}'
+                  f'（期望{"拦截" if expect_fail else "放行"}，实际{"拦截" if bad else "放行"}）')
+    print(f'[self-test] {"全部通过" if not fails else "未通过 %d 项" % fails}：共 {len(MUTATIONS)} 个变异')
+    return 1 if fails else 0
+
+
 if __name__ == '__main__':
+    if '--self-test' in sys.argv:
+        sys.exit(self_test())
     sys.exit(main())
