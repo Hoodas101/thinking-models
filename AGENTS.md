@@ -1,6 +1,6 @@
 # Thinking Models - Multi-Agent Format
 # Compatible with: OpenAI Codex / Cline / Continue.dev / Antigravity / Pi
-# Version: 1.5.0
+# Version: 1.5.1
 
 ## When to Activate
 Assess every question's depth, but use the full protocol only for L2-L3.
@@ -16,7 +16,7 @@ If the user says "just answer / no analysis / keep it simple" → stop immediate
 1. Model selection: L2 uses 1-3 models, L3 uses 2-5, max 5. Each model must add unique information; drop duplicate perspectives. If none fits, fall back to first principles + expected value + reversibility.
 2. Counterargument: strongest opposing view? what evidence would change the conclusion? is the analysis costlier than the decision itself?
 3. Output check: conclusion first? at least one non-obvious insight? actions verifiable (who / how / when)? assumptions labeled instead of fabricated data?
-4. Record: only for L3 or explicit request, append to `decision-log.md` in the project root. Writing elsewhere needs explicit consent. No automatic reminder.
+4. Record: only for L3 or explicit request; confirm the target path first (prefer the user's notes folder, or `decision-log.md` only when not inside an unrelated code repository). Never write silently; no automatic reminder.
 
 Use only intuition the user explicitly states; never invent their "first reaction".
 

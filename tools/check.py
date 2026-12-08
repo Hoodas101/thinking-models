@@ -340,7 +340,7 @@ def main():
 MUTATIONS = [
     # (名称, 文件, 旧串, 新串, 期望校验失败)；旧串为 None 表示在文件末尾追加
     ('frontmatter 缺 author', 'SKILL.md', '\nauthor: "Hoodas101"', '', True),
-    ('真源版本漂移', 'tools/models.json', '"version": "1.5.0"', '"version": "9.9.9"', True),
+    ('真源版本漂移', 'tools/models.json', f'"version": "{SRC["version"]}"', '"version": "9.9.9"', True),
     ('路由卡丢正例', 'models/strategy.md', '正例:"把过去', '述例:"把过去', True),
     ('卡片丢字段', 'models/growth.md', '信号:', '信号;', True),
     ('悬空模型引用 #999', 'CONTRIBUTING.md', None, '\n#999\n', True),
