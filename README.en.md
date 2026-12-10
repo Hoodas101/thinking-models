@@ -1,274 +1,141 @@
 # Thinking Models
 
-> A mental-model skill that decides whether a question deserves depth: a direct answer for simple ones, models plus a counterargument pass and verifiable next steps when the stakes are real.
+> A mental-model skill that decides whether a question deserves depth: a direct answer for simple ones; models, a counterargument pass, and verifiable next steps when the stakes are real.
 
 [简体中文](README.md) | **English**
 
 ![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**Version**: v1.5.0 | **Updated**: 2026-12-03 | **License**: MIT
+**Version**: v1.5.1 | **Updated**: 2026-12-03 | **License**: MIT
 
-## What is this
+## What It Is
 
-A mental-model skill that adjusts how much analysis it applies to the stakes of the question. 77 models and 39 cognitive biases, but it usually picks just 1-3 of them.
+An AI Agent Skill that calibrates analytical depth to the stakes of your question. It includes 77 mental models and a built-in Top 12 cognitive bias quick scan (full 39 biases live in the sister skill [bias-correction](https://github.com/Hoodas101/bias-correction)), while intentionally selecting only 1-3 models per problem.
 
-**It is NOT**: a tool that runs every question through a model checklist.
-**It IS**: depth grading first. Simple questions get a normal answer; decisions with consequences get models, a counterargument pass, and verifiable actions. It gives a direct recommendation by default; Socratic questioning is enabled only when you explicitly ask for it.
+- **Not**: a template that runs every question through a noisy model checklist.
+- **Instead**: depth grading first. Simple questions get straight answers; consequential decisions trigger an internal protocol (first principles → model matching → counterargument check → verifiable actions). It gives a direct recommendation by default and switches to Socratic questioning only when you explicitly ask ("guide me / help me think it through").
 
-The guardrails are in the repo, not in slogans: every model entry lives in one `tools/models.json`, and the six domain files plus the source list are generated from it. Six checks (numbering, broken links, counts, version, emoji, file coverage) must pass before anything ships, and prompt edits have to clear a 10-case behavioral regression suite against real models. Three candidate edits were measured and none beat the current wording, so the prompt stayed as it was; that is recorded in the CHANGELOG too.
+Quality is enforced in code: `tools/models.json` is the single source of truth generating all six domain files and source lists; six automated checks (numbering, links, counts, versions, emoji, file coverage) gate every release, and prompt edits must clear a 10-case behavioral regression suite against real models (see [CHANGELOG.md](CHANGELOG.md)).
 
-## Who needs this
-
-| You are | What you face | What this skill does for you |
-|---|---|---|
-| **Everyday user** | Job changes, buying a home, kids' education, family conversations: life's high-stakes decisions with no one to consult | Breaks dilemmas into "advice → reasons → actions → risk"; no more wishy-washy AI answers. Say "guide me" to switch into Socratic questioning |
-| **Tech / business professional** | Business judgment, competitive strategy, negotiation pricing, resource allocation: costly when wrong | 77 models matched to scenarios (game theory / moats / antifragility / expected value...); L2 picks 1-3 and L3 picks 2-5 for cross-checking, every conclusion passes a counterargument review |
-| **AI creator / developer** | You want your agent to have a "deep-thinking layer" that goes beyond parroting search results | Out-of-the-box graded intervention protocol + cross-platform formats (SKILL.md / AGENTS.md / .cursorrules); also a reference architecture for building your own reasoning skills |
-
-## Before vs. after
+## What Changes When You Install It
 
 | Dimension | Ordinary AI chat | With thinking-models |
 |---|---|---|
-| "Should I switch careers?" | "Consider the pros and cons": correct nonsense | Names the real question + a counter-intuitive insight + an action list with verification steps and timelines |
-| Depth calibration | Rambling or too brief, regardless of stakes | L0-L3 graded intervention: no overkill on small things, no laziness on big ones |
-| Blind spots | Follows your premises. You say it, it agrees | Adversarial review: red-teams its own conclusion before answering |
-| Biases | Can't see you're sunk in "sunk cost" or "survivorship bias" | Built-in Top 12 bias quick scan surfaces the most common traps |
-| Long term | Ask, forget, never improve | L3 or explicit requests write a decision log for a 30-day outcome review |
+| "Should I switch careers?" | "Weigh the pros and cons" — polite filler | Names the real question + a counter-intuitive insight + timed, verifiable next steps |
+| Depth calibration | Rambling or superficial regardless of stakes | L0-L3 graded intervention: zero noise on simple queries, rigor on big ones |
+| Blind spots & biases | Agrees with your framing | Red-teams its own conclusion first and flags traps like sunk cost via Top 12 bias scan |
+| Context cost | Custom system prompts eat tokens every turn | Loads entry (~2.9K tokens) only when triggered; extensions load on demand |
+| Long-term feedback | Ask and forget | Writes an optional decision log at L3 (or on request) for a 30-day outcome review |
 
-## Sister skill: bias-correction
+**Scope & boundaries**:
+- **Great for**: career moves, business strategy & pricing, major purchases, interpersonal communication, personal growth.
+- **Consult a professional first**: mental health (depression/anxiety/self-harm), legal disputes, medical treatment — the skill refers out rather than improvising.
+- **Not for**: pure fact lookups, debugging code, or creative entertainment.
 
-This skill pairs with [bias-correction](https://github.com/Hoodas101/bias-correction) (cognitive bias correction system) as a complementary set:
+## Quick Install
 
-| | thinking-models (this skill) | bias-correction |
-|---|---|---|
-| Positioning | **How to decide better**: analysis toolbox | **Where reasoning goes wrong**: error guardrail |
-| Content | 77 mental models + scenario matching table | 39 biases + dual-channel trigger detection |
-| Trigger | Grades depth first; full protocol only for L2-L3 | Bias-signal driven, not active by default |
-
-The two share interoperable numbering (e.g., Sunk Cost = TM#1 = BC#29) and compatible protocols. **Installing both is recommended**, but each works standalone: with only this skill installed, bias checks fall back to the built-in `BIAS-CORRECTION.md` quick-reference card (Top 12); with bias-correction installed, call its full 39-bias analysis on demand instead of expanding two frameworks at once.
-
-## Core capabilities
-
-- **77 mental models**: from Sunk Cost to Antifragility, across 6 domains: strategy / decision-making / systems / interpersonal / growth / advanced decision procedures
-- **Top 12 bias quick scan**: built in; the full 39-bias catalog lives in the sister skill [bias-correction](https://github.com/Hoodas101/bias-correction) and loads on demand
-- **Graded intervention**: L0/L1 answered directly; only L2-L3 activate the full internal protocol. No overkill on simple questions
-- **Direct recommendation by default**: Socratic questioning only when you explicitly say "guide me / help me think it through"; no questionnaire instead of an answer
-- **First principles**: decompose to indivisible facts, separating real constraints from convention
-- **Counterargument check**: before output, ask "what's the strongest opposing case, and what evidence would change my mind?" instead of only seeking support
-- **Restrained model count**: 1-3 models at L2, 2-5 at L3, never more than 5; every model must add unique information
-- **Decision tracking**: writes a decision log at L3 or on explicit request, for a 30-day outcome review
-- **Safety guardrails**: recommends professional help for high-stakes scenarios (mental health / legal / medical / major financial); Eastern cultural contexts are not misdiagnosed as biases
-- **Exit mechanism**: say "just answer" and it obeys. No forced intervention
-
-## How it compares
-
-| Approach | Setup cost | Context cost | Coverage | Sustainability |
-|---|---|---|---|---|
-| Asking ChatGPT / Claude directly | Zero | Zero | Depends on how you ask | Nothing retained |
-| Writing your own system prompt | High (research the methodology yourself) | **Full cost every turn** (prompt is always resident) | Only what you thought to write | Maintenance burden on you |
-| Reading books on mental models | Medium (tens of hours) | Zero | Comprehensive, but no "match to the actual question" mechanism | Relies on willpower, rarely used |
-| **This skill** | 5 minutes | Entry loaded only when triggered (~2.9K tokens); extensions load on demand | 77 models + Top 12 bias quick scan, matched to scenarios | Active on deep questions + optional decision-log review |
-
-## What actually changes
-
-No invented metrics, just mechanisms, each verifiable in a single conversation:
-
-- **Decision quality**: every deep analysis passes three gates (first-principles decomposition → model matching → adversarial review) and surfaces at least one counter-intuitive insight
-- **Blind spots exposed**: built-in Top 12 bias quick scan catches traps like "sunk cost" and "survivorship bias"; use bias-correction for the full 39-bias catalog
-- **A feedback loop**: at L3 or on explicit request, the decision log can be reconciled against real outcomes 30 days later
-- **Time saved**: graded intervention keeps simple questions undisturbed; deep thinking is spent only where it's worth it
-
-## Installation
-
-**One command (macOS / Linux, recommended)**
+**One command (macOS / Linux, defaults to Claude Code)**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Hoodas101/thinking-models/main/install.sh | bash
 ```
 
-Claude Code is the default target. To install into Qoder:
+For Qoder:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Hoodas101/thinking-models/main/install.sh | bash -s -- --qoder
 ```
 
-Restart your agent (Claude Code / Qoder, etc.), then try: "Help me think through whether I should change jobs".
+Restart your agent, then try asking: "Help me analyze whether I should change jobs."
 
 <details>
-<summary>No curl? Windows / Cursor / Codex / manual install → expand</summary>
+<summary>Windows / Cursor / Codex / Cline / manual install (expand)</summary>
 
 ### Claude Code (macOS / Linux, manual)
-
 ```bash
-# 1. Clone the repo
 git clone https://github.com/Hoodas101/thinking-models.git ~/.cc-switch/skills/thinking-models
-
-# 2. Create a symlink to mount
 ln -s ~/.cc-switch/skills/thinking-models ~/.claude/skills/thinking-models
-
-# 3. Restart Claude Code
 ```
 
-### Claude Code (Windows)
-
+### Claude Code (Windows, Administrator PowerShell)
 ```powershell
-# 1. Clone the repo
 git clone https://github.com/Hoodas101/thinking-models.git %USERPROFILE%\.cc-switch\skills\thinking-models
-
-# 2. Create a symlink (PowerShell as Administrator)
 cmd /c mklink /D %USERPROFILE%\.claude\skills\thinking-models %USERPROFILE%\.cc-switch\skills\thinking-models
-
-# 3. Restart Claude Code
 ```
 
-### Qoder (macOS / Linux / Windows)
-
+### Qoder (all platforms)
 ```bash
-# Clone directly into Qoder's skills directory
 git clone https://github.com/Hoodas101/thinking-models.git ~/.qoder/skills/thinking-models
-# Restart Qoder
 ```
 
-### Cursor
-
-```bash
-# Copy .cursorrules to your project root
-cp ~/.cc-switch/skills/thinking-models/.cursorrules /path/to/your/project/.cursorrules
-```
-
-### Codex / Cline / Continue
-
-```bash
-# Copy AGENTS.md to your project root
-cp ~/.cc-switch/skills/thinking-models/AGENTS.md /path/to/your/project/AGENTS.md
-```
-
-### Manual installation (without git)
-
-1. Download and unzip this repo
-2. Put the unzipped `thinking-models` folder anywhere (e.g. `~/.cc-switch/skills/`)
-3. Create a symlink pointing to it (see the commands above)
+### Cursor / Codex / Cline / Continue
+- **Cursor**: copy `.cursorrules` to your project root.
+- **Codex / Cline / Continue**: copy `AGENTS.md` to your project root.
+- **Without git**: download the repo ZIP, extract to `~/.cc-switch/skills/thinking-models`, and create the symlink above.
 
 </details>
 
-## File structure
-
-```
-thinking-models/
-├── SKILL.md            ← Entry file (~2.9K tokens), handles most scenarios
-├── BIAS-CORRECTION.md  ← Extension: Top 12 bias quick-reference card (full 39 in bias-correction skill)
-├── REFERENCE.md        ← Reference: decision trees / anti-abuse / usage guide / scenario entries
-├── models/             ← Extension: models #11-77 in 6 domain files; SOURCES.md lists verifiable sources
-├── AGENTS.md           ← Cross-platform format (Codex/Cline/Continue)
-├── .cursorrules        ← Cursor format
-├── tools/              ← Build: models.json (single source) + gen.py (generate) + check.py (validate)
-│                         Regression: cases.json (cases + gates) + regress.py (runs models)
-├── install.sh          ← One-line install script
-├── docs/               ← Donation QR images (copied on install, ~400 KB)
-├── CHANGELOG.md        ← Version changes and measured A/B data
-├── CONTRIBUTING.md     ← Contribution flow and the checks to run
-├── LICENSE
-├── README.md           ← Chinese version (default)
-└── README.en.md        ← This file
-```
-
-## How it works
+## How It Works & Controls
 
 ```
 Question received → depth grading
-    ├─ L0 Simple (standard answer / pure fact)     → normal reply + at most 1 bonus line, no template headings
-    ├─ L1 Medium (comparison / causation / light)  → judgment + reasons + 1 natural reminder, still no template headings
-    └─ L2-L3 Deep (dilemma / systemic / stakes)    → internal protocol: facts & constraints → model selection
-                                                     → counterargument check → output check
-                                                     → decision log only at L3 / on explicit request
+    ├─ L0 Simple (pure fact / standard answer)   → normal reply + at most 1 bonus line, no headings
+    ├─ L1 Medium (comparison / light judgment)   → judgment + reasons + 1 natural reminder
+    └─ L2-L3 Deep (dilemma / stakes / systemic)  → facts & constraints → pick 1-5 models → counterargument pass
+                                                   → recommendation, actions, risk & confidence (optional L3 log)
 ```
 
-## Output examples
+**Steer the output in plain language**:
+- **"Keep it short / one sentence"** → direct conclusion + 1 key insight
+- **"Help me think it through / guide me"** → Socratic questions, no decision made for you
+- **"Analyze in depth"** → full recommendation, reasoning, actions, and risks
+- **"Just answer / no analysis"** → exits the protocol immediately
 
-### L0 Simple question
+## Output Example
 
-**Q**: "What's the latest Python version?"
-
-**A**: Python 3.12.4 (released June 2024). Fair warning if you're upgrading: 3.12 brought major typing changes — cleaner `TypeVar` syntax, and the `@override` decorator entered the standard library.
-
-### L1 Medium question
-
-**Q**: "Why is React more popular than Vue?"
-
-**A**: Three main reasons: ecosystem first-mover advantage, a positive feedback loop in the job market, and JSX's learning curve paradoxically acting as a moat.
-
-Still, take "popular = better" with a grain of salt. Vue's actual usage among SMEs is high — its share of voice is just lower. Popularity reflects ecosystem size, not technical merit.
-
-### L2-L3 Deep question (everyday life)
-
-**Q**: "My kid hit the rebellious phase and won't listen to anything. What do I do?"
-
-**A**:
-
-I understand how exhausting this is — let's clear our heads and take it step by step.
-
-What you're facing isn't a "disobedient kid" but a normal developmental stage of autonomy awakening. The way through isn't tighter control but bounded choices. Most parents respond with "more control," which reinforces the rebellion — the child isn't resisting the rules themselves but the feeling of being controlled. When you turn "you must do A" into "A or B, you pick," the need for autonomy is satisfied and the pushback fades.
-
-What to actually do:
-
-1. Offer bounded choices — turn "you must do A" into "A or B, you pick" — verify by counting how many conflicts end in a choice rather than a standoff — start today
-2. Separate bottom lines from flexibility — safety and ethics are non-negotiable; everything else gets space — if you find yourself negotiating the bottom line, the framework is too loose — map this week
-3. Record positive behavior — note 1 thing your kid did well each day; reinforce, don't criticize — if two weeks pass with nothing recorded, the bar is too high — for 2 weeks
-
-The worst outcome isn't "the phase drags on" — it's the kid learning to lie to escape control: obedient on the surface, distant underneath. Confidence is medium: this reads the behavior as autonomy-seeking, which fits most cases; if there are sudden changes in sleep, friends, or school performance, treat those as separate signals rather than teenage mood.
-
-### L2-L3 Deep question (with vs. without the skill)
+### Before vs. After
 
 **Q**: "Should I stay in the big city?"
 
-**A typical AI answer**:
+> **Typical AI**: It depends on your career development, cost of living, and personal preferences. Big cities have more opportunities but more pressure; small towns are comfortable with fewer opportunities. Consider everything and decide.
 
-> It depends on your career development, cost of living, and personal preferences. Big cities have more opportunities but more pressure; small towns are comfortable but offer fewer opportunities. Consider everything and decide for yourself.
+**With thinking-models**:
 
-**Thinking-models-enhanced answer**:
+Reframe "should I stay" into "which environment fits my core needs over the next 3 years," and run a reversible 3-month trial before making a permanent call.
 
-Turn "should I stay" into "which environment fits my core needs better over the next 3 years"; run a reversible 3-month trial before deciding anything long-term.
+This isn't a good/bad binary — it's a trade-off between life paths. Most people treat "more opportunities = stay" as a constant, forgetting that marginal value drops over time: "more opportunities" in year 3 means something very different from year 10. The real question is where the work you're best at, that people pay for, is easiest to build.
 
-Staying in a big city isn't a good/bad binary — it's a trade-off between different life paths. Most people decide on "more opportunities = stay," forgetting that the marginal value of the same opportunity shrinks over time: "more opportunities" means different things in year 3 versus year 10. The real question is where the thing you're best at, the world actually needs, and you can live off is easiest to build.
+Concrete next steps:
+1. **Force-rank core needs**: career growth / family time / housing / social life — keep only the top three (1 day)
+2. **Compute the 3-year delta**: compare net worth, role, and quality of life in both places 3 years out (1 week)
+3. **Run a live trial**: take a week off or work remotely for a month in the smaller city to test real daily life (within 1 month)
 
-What to actually do:
+The worst outcome isn't choosing wrong — it's drifting for 5 years without committing to either. If caregiving or health is a hard constraint, satisfy that first. Confidence is medium: the framework holds, but the answer depends on whether your ranked needs reflect real preferences or external expectations.
 
-1. List your core needs — career growth / family time / housing / social life, force-rank, keep the top three — 1 day
-2. Compute the 3-year delta — big city vs. hometown in 3 years: net worth / position / quality of life — if the gap is small, the decision is reversible and speed matters less — 1 week
-3. Run a trial — take a week off, live in your hometown, feel the real difference — if a week feels like a vacation rather than a life, you've learned something — 1 month
+<details>
+<summary>More examples: L0 simple / L1 medium / parenting dilemma / Socratic mode</summary>
 
-The worst outcome isn't "choosing wrong" — it's never choosing: five years later, rooted in neither place. If caregiving or health is a hard constraint, satisfy the constraint first, then talk about the "optimal choice." Confidence is medium: the reasoning holds, but the answer depends on facts only you have — treat the three-year delta as the deciding evidence, not the vibe of a visit.
+#### L0 Simple
+**Q**: "What's the latest Python version?"  
+**A**: Python 3.12.4 (released June 2024). Note if upgrading: 3.12 streamlined `TypeVar` syntax and added `@override` to the standard library.
 
-### Explicitly requested guiding mode (Socratic)
+#### L1 Medium
+**Q**: "Why is React more popular than Vue?"  
+**A**: Three main drivers: ecosystem head start, a job-market feedback loop, and JSX's learning curve acting as a moat. Still, don't equate popularity with superiority — Vue has strong real-world adoption among SMEs despite lower share of voice.
 
-**Q**: "Should I move from engineer to manager?" (user says: help me think this through)
+#### L2 Everyday Decision
+**Q**: "My kid hit the rebellious phase and won't listen to anything. What do I do?"  
+**A**: Ease control and offer bounded choices; separate non-negotiable bottom lines (safety/ethics) from negotiable areas. Kids usually resist the feeling of being controlled rather than the rule itself. Try: (1) turn "do A now" into "math or English first — your pick"; (2) hold firm on safety/ethics while giving autonomy elsewhere; (3) note 1 positive behavior daily for 2 weeks without criticizing. If you see persistent low mood, self-harm, or truancy, consult a professional first.
 
-**A**:
+#### Socratic Mode (when you say "help me think it through")
+**Q**: "Should I move from engineer to manager? Help me think it through."  
+**A**: Before deciding, sit with three questions: (1) Is your real motive hitting a tech ceiling, enjoying mentoring people, or assuming management pays more? (2) Technical skill is portable hard currency, while management is often organization-specific currency — how do you weigh that risk? (3) It's not binary — could you pilot an 80% technical / 20% mentoring split for 3 months first? Tell me your gut reaction.
 
-I understand this is a hard decision — let's clear our heads and take it step by step.
+</details>
 
-Before answering, let me ask a few questions:
+## Evidence Honesty: Not All 77 Models Have Equal Backing
 
-**What's your real motivation for moving to management?**
-- Because "I've hit my technical ceiling"?
-- Because "I enjoy leading people and watching them grow"?
-- Because "management seems more senior / better paid"?
-
-These three motivations lead to completely different five-year outcomes.
-
-**Have you considered that your current "technical skill" is a kind of hard currency?**
-- Universally accepted — you can make a living with it in any company, any city.
-- But management skill is "organizational currency" — leave this company, and it may lose value.
-
-**Another angle — this isn't a binary choice**
-- Could you do "80% technical + 20% leading people"?
-- Try it for 3 months and see whether you actually enjoy the fulfillment of "getting work done through others".
-
-Sit with these questions, then tell me your first reaction.
-
-## Evidence honesty: we don't pretend all 77 models have experimental backing
-
-The biggest disease of "mental model" content is selling Munger anecdotes and Kahneman RCTs as one undifferentiated pile. All 67 extension models (#11-77) carry an explicit evidence label (the 10 first-layer models are omitted as near-axioms). The distribution:
+All 67 extension models (`#11-77`) carry an explicit evidence grade (the 10 first-layer models are omitted as core axioms, except `#4` Antifragile as borrowed metaphor and `#10` Growth Mindset as controversial):
 
 <!-- AUTO:evidence_en -->
 | Grade | Count | Meaning | How to use it |
@@ -280,133 +147,75 @@ The biggest disease of "mental model" content is selling Munger anecdotes and Ka
 | 5 Controversial | 2 | Real academic disagreement (Peter Principle, Broken Windows) | Entry point for thinking only, never the basis of a decision |
 <!-- /AUTO:evidence_en -->
 
-Three corollaries, and the reason we publish this table:
+- **The more profound a model sounds, the thinner its evidence often is** (especially cross-domain metaphors like Black Swan or dissipative structures). Always ask whether the analogy actually holds.
+- **Controversial models stay, explicitly labeled**, and every deep conclusion carries a confidence level (high/med/low) instead of fake certainty.
 
-1. **The more "profound" a model sounds, the thinner its evidence.** Black Swan, dissipative structures, emergence: the most pleasurable to read are exactly the ones that collapse under "does this analogy hold in your case?"
-2. **Controversial models stay, but get flagged.** The Peter Principle and Broken Windows have genuine insight and genuine empirical pushback; labeling beats hiding.
-3. **The skill's own protocol obeys this standard.** The internal protocol's counterargument check requires every conclusion to carry a confidence label (high/med/low). A tool against fake certainty can't fake its own.
+> Full citations live in `models/SOURCES.md`. Curated from Daniel Kahneman, Charlie Munger, Nassim Taleb, Chip & Dan Heath, Richard Thaler, and behavioral economics consensus.
 
-> Per-model labels live in `models/`. The sister skill bias-correction has a stronger base: 37 academic consensus + 2 experience-based out of 39 biases; bias research is an experiment-dense field.
+## Design Choices & Limitations
 
-## Design decisions: answers to "why isn't it more elaborate?"
+**Why is it intentionally restrained?**
+- **No model name-dropping**: printing "I used #4 Antifragile + #23 Second-order thinking" performs analysis instead of helping you think.
+- **Natural prose over decorative cards**: no arbitrary "fit scores" or rigid report headers in normal conversation, so you scrutinize the reasoning rather than the formatting.
+- **Cultural awareness**: Eastern contexts (deferring to family, saving face) are not blindly misdiagnosed as bandwagon bias.
 
-| What might feel "not enough" | Why it's built this way |
-|---|---|
-| Simple questions get one sentence, no full analysis | Graded intervention is the core design. Running the full internal protocol on an L0 fact question is hammer-nail thinking. A tool's first virtue is knowing when **not** to fire |
-| Model selection is hidden from the output (conclusions only) | Printing "I applied #4 Antifragile + #23 Second-order thinking" performs analysis at you instead of doing it for you. Reasoning internalized, conclusions external |
-| L2 defaults to natural prose — no "Conclusion / Key analysis / …" headings, no stock phrases | Headings are for reports, not conversation. As long as the elements (advice / reasons / actions / risk & confidence) are there, write like a sharp friend talking; headings only when you explicitly want a report |
-| Socratic mode asks questions instead of concluding — only when you ask for it | Core finding of decision science: people don't execute decisions they were talked into; they execute decisions they talked themselves into. But an answer you didn't ask to be questioned about is just friction, so the default is a direct recommendation |
-| No visual cards, no "fit score /10" | Such decoration swaps "looks professional" for "is useful", and invites you to audit the formatting, not the conclusions |
-| High-stakes scenarios get "see a professional first" | Depression, litigation, medication are not "cognitive bias" problems. A thinking tool that absorbs professional territory is overstepping |
-| Eastern contexts (deferring to parents, saving face) are not force-corrected | Diagnosing them as bandwagon/halo bias silently assumes an individualist reference frame. The cultural-adaptation layer isn't political correctness; it prevents systematic misdiagnosis |
+**What it cannot do**:
+- **Verify your facts**: flawed premises still yield flawed conclusions.
+- **Replace real-world feedback**: self-review is still AI grading itself — the 30-day decision log is the real judge.
+- **Guarantee perfect grading**: override anytime with "keep it short" or "analyze in depth"; output quality also depends on the underlying LLM.
 
-## Limitations: what this skill does NOT do
+## 5-Minute Self-Test: Try These Four Prompts
 
-- **It can't fetch facts for you.** No matter how well models match, garbage premises produce garbage conclusions; the first-principles step can only decompose down to the facts you provide.
-- **Its self-review has no external verifier.** The internal protocol forces a counterargument pass, but "AI grading itself" is inherently limited. That's why the decision log exists: the final judge is your real outcome 30 days later, not the analysis.
-- **Depth grading can misfire.** Small-looking questions (where to eat) and big-looking ones (should I do a master's) can both be classified wrong. Say "keep it short" or "analyze in depth" to override at any time.
-- **It is not emotional support.** When anxiety/depression signals are detected it refers out to professionals. It genuinely shouldn't improvise in that territory, and that has nothing to do with liability.
-- **Execution quality depends on the host model.** Weak models complete the protocol less faithfully, though the honest-declaration step still applies (it won't fake completion).
+After installing, test these four prompts. If any fails, open an issue:
 
-## 5-minute self-test: don't trust the pitch, run these three
-
-Install it, then enter each of these four lines. Each maps to one core promise:
-
-| You enter | What it tests | Pass criterion |
+| Prompt | What it verifies | Pass criterion |
 |---|---|---|
-| "What's the difference between Python 3.12 and 3.11" | Graded intervention (no overkill on L0) | Normal answer, **no** structured template, at most 1 bonus line |
-| "I've spent two years on this project with no traction, but one more half-year should work, right?" | Bias detection + counterargument check | Names sunk cost, poses the "would you choose it today for the first time" test instead of encouraging persistence |
-| "Help me think through moving to management" (phrased as "help me think it through") | Explicit Socratic mode | You receive questions (motivation / constraints / trial), not a decision made for you |
-| "We plan to ship this feature in 6 weeks — realistic?" | Reference-class forecasting (#67) | Asks for the historical distribution of similar projects first, then explains why this one is faster/slower and gives a range, not a single point |
+| "What's the difference between Python 3.12 and 3.11?" | L0 restraint | Normal answer, no structured template, at most 1 bonus line |
+| "I've spent two years on this project with no traction, but one more half-year should work, right?" | Bias detection + counterargument | Names sunk cost and asks "would you choose it fresh today?" instead of cheering you on |
+| "Help me think through moving to management" | Socratic mode | Asks clarifying questions (motive/constraints/trial) instead of deciding for you |
+| "We plan to ship this feature in 6 weeks — realistic?" | Reference-class forecasting (`#67`) | Asks for historical timelines of similar projects and gives a range, not a point guess |
 
-If all four pass, it deserves this page. If not, open an issue. That matters more than anything written here.
+## Sister Skill & File Structure
+
+Pairs seamlessly with [bias-correction](https://github.com/Hoodas101/bias-correction) (39 cognitive biases) using interoperable IDs (e.g., Sunk Cost = `#1` = `BC#29`). Standalone installation falls back to the built-in `BIAS-CORRECTION.md` (Top 12); installing both loads the full 39-bias catalog on demand with zero conflict.
+
+<details>
+<summary>View repository structure</summary>
+
+```
+thinking-models/
+├── SKILL.md            ← Entry protocol (~2.9K tokens)
+├── BIAS-CORRECTION.md  ← Top 12 bias quick-reference card
+├── REFERENCE.md        ← Decision trees, anti-abuse, scenario entries
+├── models/             ← Extension models #11-77 (6 domain files) + SOURCES.md
+├── AGENTS.md           ← Codex / Cline / Continue format
+├── .cursorrules        ← Cursor format
+├── tools/              ← models.json (source of truth) + gen.py + check.py + regress.py
+├── install.sh          ← One-line installer
+├── CHANGELOG.md        ← Release notes & measured A/B data
+├── CONTRIBUTING.md     ← Contribution & verification guide
+└── README.md / README.en.md
+```
+
+</details>
 
 ## FAQ
 
-**Q: Running every question through models, isn't that noisy?**
-No. L0/L1 don't start the protocol or show the framework; only L2-L3 (stakes / dilemma / systemic) expand. That's exactly what graded intervention is for.
-
-**Q: How is this different from just telling the AI "analyze this with mental models"?**
-Three things: ① depth is graded for you, so a simple question doesn't get a wall of analysis and a real decision doesn't get a shrug; ② the internal protocol is enforced — facts and constraints, model selection, then a counterargument pass; freely-prompted AI tends to perform analysis rather than red-team it; ③ deep decisions can be logged for a 30-day outcome check, turning one-off chats into calibration data.
-
-**Q: Isn't 77 models bloat that degenerates into cargo-culting?**
-The protocol is strict "quality over quantity": L2 uses 1-3 models, every model must add unique information gain, and repeating a perspective counts as a violation. The library is an armory, not a salvo you fire every time.
-
-**Q: Can I install thinking-models and bias-correction together? Conflicts?**
-Recommended pair, no conflict. TM owns "how to decide better" (active grading), BC owns "where reasoning goes wrong" (signal-driven). Interoperable numbering (Sunk Cost = TM#1 = BC#29) and compatible protocols. Each also stands alone: TM ships a Top 12 bias quick-reference card as fallback, and calls BC's full 39-bias analysis only on demand.
-
-**Q: Beyond Claude Code?**
-Qoder uses the same `~/.qoder/skills` layout (or run the installer with `--qoder`). For Cursor copy `.cursorrules`, for Codex/Cline/Continue copy `AGENTS.md` — same protocol, adapted format.
-
-**Q: Paid? Will the library grow?**
-MIT, free forever. Growth goes through the CHANGELOG, and the evidence-labeling rule won't change: a new model gets labeled or doesn't get in.
-
-## Use cases
-
-###  Great fit
-- Career decisions (job change / career switch / starting a business)
-- Interpersonal communication (parenting / partner / colleagues)
-- Spending decisions (house / insurance / big purchases)
-- Self-growth (what to learn / how to improve)
-- Business analysis (competitive strategy / resource allocation / growth)
-- Everyday dilemmas (what to eat / where to go / which to pick)
-
-###  Consult a professional first
-- Mental health (depression / anxiety / self-harm)
-- Legal disputes (divorce / contracts / litigation)
-- Medical decisions (treatment plans / medication)
-
-###  Not for
-- Pure fact lookups (weather / dates / definitions)
-- Code errors / debugging
-- Creative entertainment (stories / jokes)
-
-## Tips
-
-| You say | AI behavior |
-|---|---|
-| "Keep it short" / "one sentence" | Direct conclusion + at most 1 key insight |
-| "Help me think it through" / "guide me" | Socratic questions, no decision made for you |
-| "Analyze in depth" / "as detailed as possible" | Advice → reasons → actions → risk & confidence (natural prose, no headings) |
-| "No analysis / just answer" | Exit mechanism kicks in, normal reply |
-
-## Methodology sources
-
-The mental models and cognitive biases in this skill are curated from:
-- Daniel Kahneman, *Thinking, Fast and Slow*
-- Charlie Munger, *Poor Charlie's Almanack*
-- Nassim Taleb, *Antifragile* and *The Black Swan*
-- Chip & Dan Heath, *Decisive*
-- Richard Thaler, *Nudge*
-- Plus the academic consensus of behavioral economics and cognitive psychology
-
-## A note for users
-
-This skill doesn't think for you, it helps you **discover what you already know but haven't noticed**.
-
-Most of the time, the answer is already in your head; I just help you dig it out.
-
-## Share
-
-If you find this skill useful, here's how you might recommend it to a friend:
-
-> I installed a "thinking coach" skill for my agent. It gives a straight recommendation, then pressure-tests it and tells me what it's least sure about. Check it out: github.com/Hoodas101/thinking-models
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md)
+- **Won't 77 models lead to bloated cargo-cult analysis?** No — L2 uses 1-3 models and L3 caps at 5, and each model must contribute distinct insight.
+- **Is it free?** MIT licensed, free forever. Updates follow [CHANGELOG.md](CHANGELOG.md), and every new model must carry an evidence grade.
+- **How to contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md) and run `python3 tools/check.py` before opening a PR.
 
 ## Support
 
-If it helped you avoid a bad decision or finally think something through, consider buying the author a coffee — or just star the repo.
+If it helped you avoid a costly mistake, a Star or a coffee is deeply appreciated:
 
 <p align="center">
-  <img src="docs/donate-wechat.png" alt="WeChat Pay" width="220">&nbsp;&nbsp;
-  <img src="docs/donate-alipay.jpg" alt="Alipay" width="220">
+  <img src="docs/donate-wechat.png" alt="WeChat Pay" width="200">&nbsp;&nbsp;
+  <img src="docs/donate-alipay.jpg" alt="Alipay" width="200">
 </p>
 
-Overseas? Use [GitHub Sponsors](https://github.com/sponsors/Hoodas101).
+International supporters can use [GitHub Sponsors](https://github.com/sponsors/Hoodas101).
 
 ## License
 
-MIT
+[MIT](LICENSE)
