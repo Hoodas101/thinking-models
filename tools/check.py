@@ -47,7 +47,10 @@ EXTERNAL_FILES = {'BIASES.md', 'decision-log.md', 'calibration-log.md'}
 # 只查 emoji 的额外文件（安装脚本会原样分发给用户，工具脚本自身也要守住同一条规则）
 EMOJI_ONLY_FILES = ['install.sh', 'CHANGELOG.md', 'models/SOURCES.md',
                     'tools/gen.py', 'tools/check.py', 'tools/models.json',
-                    'tools/regress.py', 'tools/cases.json']
+                    'tools/regress.py', 'tools/cases.json',
+                    'scripts/ablation_harness.py', 'scripts/contracts.py',
+                    'scripts/enforce_skill_lints.py', 'scripts/funnel_sim.py',
+                    'scripts/skill_router.py']
 
 CJK = r'[\u4e00-\u9fff]'
 RANGE_RE = re.compile(r'#(\d+)\s*[-–~]\s*(\d+)')
@@ -238,21 +241,18 @@ def check_changelog_version():
 
 
 def check_frontmatter(fname='SKILL.md'):
-    text = (ROOT / fname).read_text('utf-8')
+    raw = (ROOT / fname).read_bytes()
+    if len(raw) > 450:
+        add(f'{fname}: 字节数 {len(raw)} 超过 450 B 上限')
+    text = raw.decode('utf-8')
     m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
     if not m:
         add(f'{fname}: 缺少可解析的 frontmatter（首行应为 ---）')
         return
     fm = m.group(1)
-    for key in ('name', 'description', 'version', 'description_zh', 'description_en',
-                'display_name', 'display_name_en', 'author'):
+    for key in ('name', 'description'):
         if not re.search(rf'^{key}[ \t]*:[ \t]*\S', fm, re.M):
             add(f'{fname}: frontmatter 缺少 {key}')
-    ver = re.search(r'^version[ \t]*:[ \t]*(\S+)', fm, re.M)
-    if ver:
-        for m2 in re.finditer(r'\bv(\d+\.\d+(?:\.\d+)?)\b', text[m.end():]):
-            if m2.group(1) != ver.group(1):
-                add(f'{fname}: 正文版本 v{m2.group(1)} 与 frontmatter {ver.group(1)} 不一致')
 
 
 CHECK_EXTS = {'.md', '.py', '.sh', '.json'}
@@ -293,7 +293,7 @@ def main():
     bad = sorted({m['evidence'] for m in MODELS.values()} - set(GRADES))
     if bad:
         add(f'tools/models.json: 出现未知证据等级 {", ".join(bad)}（应为 {"/".join(GRADES)}）')
-    for fname in ['SKILL.md', 'AGENTS.md', '.cursorrules']:
+    for fname in ['AGENTS.md', '.cursorrules']:
         text = (ROOT / fname).read_text('utf-8')
         if ver not in text:
             add(f'{fname}: 未找到版本号 {ver}（真源 tools/models.json）')
@@ -327,6 +327,13 @@ def main():
             tail = (r.stdout + r.stderr).strip().splitlines()
             add('tools/gen.py --check 未通过：' + (tail[-1] if tail else '无输出'))
 
+    lint = ROOT / 'scripts' / 'enforce_skill_lints.py'
+    if lint.exists():
+        r = subprocess.run([sys.executable, str(lint)], capture_output=True, text=True)
+        if r.returncode != 0:
+            tail = (r.stdout + r.stderr).strip().splitlines()
+            add('scripts/enforce_skill_lints.py 未通过：' + (tail[-1] if tail else '无输出'))
+
     if problems:
         print(f'[error] 校验未通过，共 {len(problems)} 项：')
         for x in problems:
@@ -339,7 +346,7 @@ def main():
 # --- 变异自测：向副本注入已知反例，验证上面的检查真的能抓到 ---
 MUTATIONS = [
     # (名称, 文件, 旧串, 新串, 期望校验失败)；旧串为 None 表示在文件末尾追加
-    ('frontmatter 缺 author', 'SKILL.md', '\nauthor: "Hoodas101"', '', True),
+    ('SKILL.md 缺 name', 'SKILL.md', 'name: thinking-models', '', True),
     ('真源版本漂移', 'tools/models.json', f'"version": "{SRC["version"]}"', '"version": "9.9.9"', True),
     ('路由卡丢正例', 'models/strategy.md', '正例:"把过去', '述例:"把过去', True),
     ('卡片丢字段', 'models/growth.md', '信号:', '信号;', True),

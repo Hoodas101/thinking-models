@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.2] - 2026-12-16
+
+### 架构升级：450 B 极简入口 + Python 强类型契约与脚本工具链
+
+- **`SKILL.md` 极致瘦身（7.8 KB → 443 B）**：常驻入口压缩至 450 B 字节预算内，聚焦边界隔离（与 `bias-correction` 互斥、禁双开）、隐式降维与单轴 Top-1 原则
+- **新增 `scripts/` 工程化脚本套件**：
+  - `scripts/funnel_sim.py`：确定性商业漏斗灵敏度与 ROI 仿真器
+  - `scripts/contracts.py`：强类型输出契约（递归深度 `<= 3`、MECE 残差完备性、Top-1 剪枝、四元组闭环交付）
+  - `scripts/enforce_skill_lints.py`：静态字节预算、死链引用、代码符号重复与运行时输出门禁
+  - `scripts/skill_router.py`：`thinking-models` × `bias-correction` 正交 4 象限零冲突路由器（`NONE | BC_ONLY | TM_ONLY | BC_GATE_THEN_TM`）
+  - `scripts/ablation_harness.py`：隔离 Git worktree 盲测消融评估框架
+- **`tools/check.py` 集成**：纳入 `scripts/*.py` 白名单与 `enforce_skill_lints.py` 联动校验，保持 77 模型 / 39 偏误单源生成体系不变
+
 ## [1.5.1] - 2026-12-08
 
 ### 优化与整合

@@ -139,7 +139,6 @@ def sources_md():
 
 # 文档 → 生成区块映射
 TARGETS = {
-    'SKILL.md': {'scenarios': block_scenarios, 'top10': block_top10},
     'AGENTS.md': {'scenarios_en': block_scenarios_en, 'top10_en': block_top10_en},
     'REFERENCE.md': {'crossref': block_crossref, 'links': block_links, 'entries': block_entries},
     'README.md': {'evidence_zh': block_evidence_zh},

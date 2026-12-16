@@ -6,7 +6,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/models-77-blue) ![Biases](https://img.shields.io/badge/biases-39-orange) ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**Version**: v1.5.1 | **Updated**: 2026-12-03 | **License**: MIT
+**Version**: v1.5.2 | **Updated**: 2026-12-16 | **License**: MIT
 
 ## What It Is
 
@@ -24,7 +24,7 @@ Quality is enforced in code: `tools/models.json` is the single source of truth g
 | "Should I switch careers?" | "Weigh the pros and cons" — polite filler | Names the real question + a counter-intuitive insight + timed, verifiable next steps |
 | Depth calibration | Rambling or superficial regardless of stakes | L0-L3 graded intervention: zero noise on simple queries, rigor on big ones |
 | Blind spots & biases | Agrees with your framing | Red-teams its own conclusion first and flags traps like sunk cost via Top 12 bias scan |
-| Context cost | Custom system prompts eat tokens every turn | Loads entry (~2.9K tokens) only when triggered; extensions load on demand |
+| Context cost | Custom system prompts eat tokens every turn | Ultra-compact **443 B** entry; deterministic math & routing live in `scripts/` |
 | Long-term feedback | Ask and forget | Writes an optional decision log at L3 (or on request) for a 30-day outcome review |
 
 **Scope & boundaries**:
@@ -184,7 +184,8 @@ Pairs seamlessly with [bias-correction](https://github.com/Hoodas101/bias-correc
 
 ```
 thinking-models/
-├── SKILL.md            ← Entry protocol (~2.9K tokens)
+├── SKILL.md            ← Ultra-compact entry protocol (443 B, <= 450 B budget)
+├── scripts/            ← Funnel sim / typed contracts / orthogonal router / ablation / lints
 ├── BIAS-CORRECTION.md  ← Top 12 bias quick-reference card
 ├── REFERENCE.md        ← Decision trees, anti-abuse, scenario entries
 ├── models/             ← Extension models #11-77 (6 domain files) + SOURCES.md

@@ -1,6 +1,6 @@
 # Thinking Models - Multi-Agent Format
 # Compatible with: OpenAI Codex / Cline / Continue.dev / Antigravity / Pi
-# Version: 1.5.1
+# Version: 1.5.2
 
 ## When to Activate
 Assess every question's depth, but use the full protocol only for L2-L3.

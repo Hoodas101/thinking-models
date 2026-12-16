@@ -6,7 +6,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-green) ![Models](https://img.shields.io/badge/思维模型-77个-blue) ![Biases](https://img.shields.io/badge/认知偏误-39个-orange) ![Platform](https://img.shields.io/badge/平台-Claude%20Code%20%7C%20Qoder%20%7C%20Cursor%20%7C%20Codex%20%7C%20Cline-purple)
 
-**版本**：v1.5.1 | **更新**：2026-12-03 | **许可证**：MIT
+**版本**：v1.5.2 | **更新**：2026-12-16 | **许可证**：MIT
 
 ## 这是什么
 
@@ -24,7 +24,7 @@
 | 问「该不该转行」 | 「各有优劣，综合考虑」——正确的废话 | 点破真问题 + 反直觉洞察 + 带验证方式和时间节点的行动清单 |
 | 深度调节 | 不分轻重，要么敷衍要么长篇大论 | L0-L3 分级介入：简单问题零打扰，重要决策才展开 |
 | 盲区与偏误 | 顺着你的前提附和 | 先做反方红队审查，并用内置 Top 12 偏误速查点破沉没成本等陷阱 |
-| 上下文成本 | 自写长 prompt 每轮常驻 | 仅触发时加载入口（约 2.9K token），扩展模型按需读取 |
+| 上下文成本 | 自写长 prompt 每轮常驻 | 入口极简至 **443 B**（触发才加载），确定性计算交给 `scripts/` |
 | 长期复盘 | 问完即忘 | L3 或明确要求时生成决策日志，供 30 天后对账校准 |
 
 **适用边界**：
@@ -184,7 +184,8 @@ git clone https://github.com/Hoodas101/thinking-models.git ~/.qoder/skills/think
 
 ```
 thinking-models/
-├── SKILL.md            ← 入口协议（约 2.9K token）
+├── SKILL.md            ← 极简入口协议（443 B，<= 450 B 预算）
+├── scripts/            ← 漏斗仿真 / 强类型契约 / 正交路由 / 消融框架 / Lint 门禁
 ├── BIAS-CORRECTION.md  ← Top 12 偏误速查卡
 ├── REFERENCE.md        ← 决策树、防滥用与场景入口
 ├── models/             ← 扩展模型 #11-77（6 个领域文件）+ SOURCES.md

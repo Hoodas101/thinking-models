@@ -1,0 +1,28 @@
+name: Thinking Models Skill CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Static SKILL.md byte & schema gate
+        run: python3 scripts/enforce_skill_lints.py --skill SKILL.md
+      - name: Linter invariant self-tests
+        run: python3 scripts/enforce_skill_lints.py --self-test
+      - name: Typed output contract self-tests
+        run: python3 scripts/contracts.py --self-test
+      - name: Funnel solver property & break-even root tests
+        run: python3 scripts/funnel_sim.py --self-test
+      - name: Zero-conflict router & collaboration lint tests
+        run: python3 scripts/skill_router.py --self-test
+      - name: Blinded ablation harness self-tests
+        run: python3 scripts/ablation_harness.py --self-test
